@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PixelPet Workspace - Aesthetic Cozy Lofi Study Room & Tamagotchi Focus Desk</title>
+  <meta name="description" content="Tingkatkan produktivitas belajar dan kerja Anda secara menyenangkan. Ditemani hewan peliharaan piksel interaktif (Tamagotchi), timer Pomodoro Y2K, synthesizer musik ambient lo-fi, dan catatan neon melayang.">
+  <meta name="keywords" content="lofi study room, pixel pet, tamagotchi pomodoro, study timer, ambient sound mixer, productivity dashboard, lofi desk">
+  <meta name="author" content="PixelPet Workspace">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PixelPet Workspace - Aesthetic Cozy Lofi Study Desk">
+  <meta property="og:description" content="Virtual study room estetis dengan peliharaan piksel, Pomodoro Timer strict mode, dan Web Audio ambient mixer.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1518495973542-4542c06a5843?auto=format&fit=crop&w=1200&h=630&q=80">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@400;500;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Core Stylesheet -->
+  <link rel="stylesheet" href="style.css?v=1.0.2">
+</head>
+<body class="theme-lofi">
+
+  <!-- Aesthetic Window Rainy Background Effect -->
+  <div class="window-rain-overlay" id="rain-window-effect">
+    <div class="rain-drops-container"></div>
+  </div>
+
+  <!-- Ambient Light Glow Sources -->
+  <div class="desk-light-glow"></div>
+  <div class="lamp-glow-source" id="theme-lamp-glow"></div>
+
+  <!-- App Header bar -->
+  <header class="workspace-header">
+    <div class="logo-area">
+      <span class="logo-icon"><i class="fa-solid fa-gamepad"></i></span>
+      <span class="logo-text">PIXEL<span class="highlight">PET</span></span>
+    </div>
+    
+    <!-- Real-time coin carrot reward system tracker -->
+    <div class="carrot-wallet" title="Koin Wortel hasil fokus belajar Anda">
+      <i class="fa-solid fa-carrot wallet-carrot-icon"></i>
+      <span id="carrot-coin-count">0</span>
+    </div>
+
+    <!-- Active Theme Badge and Strict Mode Indicator -->
+    <div class="header-status-area">
+      <div class="strict-indicator hidden" id="strict-mode-badge">
+        <i class="fa-solid fa-shield-halved"></i> STRICT FOCUS ACTIVE
+      </div>
+      <span class="version-tag">v1.0.0</span>
+    </div>
+  </header>
+
+  <!-- Interactive Floating Study Desk Sandbox -->
+  <main class="desk-sandbox" id="desk-sandbox-canvas">
+    
+    <!-- 1. POMODORO FLIP CLOCK PANEL (Draggable) -->
+    <section class="floating-panel draggable-panel" id="panel-pomodoro" style="top: 100px; left: 80px;">
+      <div class="panel-header">
+        <div class="panel-dots">
+          <span class="dot-btn red"></span>
+          <span class="dot-btn yellow"></span>
+          <span class="dot-btn green"></span>
+        </div>
+        <span class="panel-title-text"><i class="fa-solid fa-hourglass-half"></i> FOCUS TIMER</span>
+        <div class="drag-handle-bar"><i class="fa-solid fa-grip-lines-vertical"></i></div>
+      </div>
+      
+      <div class="panel-body timer-body">
+        <!-- Timer Modes Selector -->
+        <div class="timer-mode-buttons">
+          <button class="mode-select-btn active" data-mode="work">Work (25m)</button>
+          <button class="mode-select-btn" data-mode="short">Short Break (5m)</button>
+          <button class="mode-select-btn" data-mode="long">Long Break (15m)</button>
+        </div>
+
+        <!-- Clock Face Container with Circular Progress Ring -->
+        <div class="clock-face-container">
+          <svg class="progress-ring" width="220" height="220">
+            <circle class="progress-ring-bg" stroke="rgba(255,255,255,0.03)" stroke-width="8" fill="transparent" r="96" cx="110" cy="110"/>
+            <circle class="progress-ring-circle" id="timer-progress-ring" stroke="var(--primary)" stroke-width="8" fill="transparent" r="96" cx="110" cy="110"/>
+          </svg>
+          
+          <div class="digital-flip-clock">
+            <span class="clock-num" id="clock-minutes">25</span>
+            <span class="clock-colon">:</span>
+            <span class="clock-num" id="clock-seconds">00</span>
+          </div>
+        </div>
+
+        <!-- Clock Playback Controls -->
+        <div class="timer-actions">
+          <button id="btn-timer-toggle" class="btn-timer-primary pulse-btn" aria-label="Mulai Timer">
+            <i class="fa-solid fa-play"></i> START
+          </button>
+          <button id="btn-timer-reset" class="btn-timer-secondary" aria-label="Reset Timer">
+            <i class="fa-solid fa-arrow-rotate-left"></i> RESET
+          </button>
+        </div>
+
+        <!-- STRICT LOYALTY FOCUS MODE TOGGLE -->
+        <div class="strict-toggle-box">
+          <div class="strict-label-group">
+            <span class="strict-title"><i class="fa-solid fa-lock"></i> Strict Mode</span>
+            <span class="strict-desc">Peliharaan menangis jika Anda pindah tab!</span>
+          </div>
+          <label class="switch-toggle" for="strict-mode-checkbox">
+            <input type="checkbox" id="strict-mode-checkbox">
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. TAMAGOTCHI INTERACTIVE PIXEL PET PANEL (Draggable) -->
+    <section class="floating-panel draggable-panel" id="panel-pet" style="top: 100px; right: 80px;">
+      <div class="panel-header">
+        <div class="panel-dots">
+          <span class="dot-btn red"></span>
+          <span class="dot-btn yellow"></span>
+          <span class="dot-btn green"></span>
+        </div>
+        <span class="panel-title-text"><i class="fa-solid fa-paw"></i> PIXEL COMPANION</span>
+        <div class="drag-handle-bar"><i class="fa-solid fa-grip-lines-vertical"></i></div>
+      </div>
+
+      <div class="panel-body pet-body">
+        <!-- Interactive animated pet viewport display -->
+        <div class="pet-viewport" id="pet-animation-viewport">
+          <!-- Floating status text overlays -->
+          <div class="pet-bubble-text hidden" id="pet-bubble-balloon">Meow!</div>
+          
+          <!-- Animated sleeping zZZ and crying particles -->
+          <div class="pet-particle-container" id="pet-particles"></div>
+          
+          <!-- Dynamic SVG graphics container for the active pet -->
+          <div class="pet-svg-graphic" id="active-pet-svg-container">
+            <!-- Bunny/Dino/Cat SVGs will be loaded programmatically -->
+          </div>
+        </div>
+
+        <!-- Pet Status Bars Indicator -->
+        <div class="pet-status-container">
+          <div class="status-row">
+            <span class="status-label"><i class="fa-solid fa-cookie-bite"></i> Hunger</span>
+            <div class="status-bar-outer">
+              <div class="status-bar-inner bar-hunger" id="bar-hunger" style="width: 80%;"></div>
+            </div>
+            <span class="status-val-num" id="val-hunger">80%</span>
+          </div>
+          
+          <div class="status-row">
+            <span class="status-label"><i class="fa-solid fa-heart"></i> Love</span>
+            <div class="status-bar-outer">
+              <div class="status-bar-inner bar-love" id="bar-love" style="width: 75%;"></div>
+            </div>
+            <span class="status-val-num" id="val-love">75%</span>
+          </div>
+
+          <div class="status-row">
+            <span class="status-label"><i class="fa-solid fa-bolt"></i> Energy</span>
+            <div class="status-bar-outer">
+              <div class="status-bar-inner bar-energy" id="bar-energy" style="width: 90%;"></div>
+            </div>
+            <span class="status-val-num" id="val-energy">90%</span>
+          </div>
+        </div>
+
+        <!-- Pet Actions Panel (Feed, Pet, Sleep) -->
+        <div class="pet-actions-grid">
+          <button id="btn-pet-feed" class="btn-pet-action" title="Beri makan peliharaan (Biaya: 1 koin)">
+            <i class="fa-solid fa-utensils"></i> Feed (🥕1)
+          </button>
+          
+          <button id="btn-pet-touch" class="btn-pet-action" title="Elus peliharaan Anda">
+            <i class="fa-solid fa-hands-holding-child"></i> Pet ❤️
+          </button>
+
+          <button id="btn-pet-sleep" class="btn-pet-action" title="Tidurkan peliharaan jika lelah">
+            <i class="fa-solid fa-moon"></i> Sleep 💤
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. LOFI PLAYER & AMBIENT MIXER PANEL (Draggable) -->
+    <section class="floating-panel draggable-panel" id="panel-audio" style="bottom: 80px; left: 80px;">
+      <div class="panel-header">
+        <div class="panel-dots">
+          <span class="dot-btn red"></span>
+          <span class="dot-btn yellow"></span>
+          <span class="dot-btn green"></span>
+        </div>
+        <span class="panel-title-text"><i class="fa-solid fa-sliders"></i> SOUND OASIS</span>
+        <div class="drag-handle-bar"><i class="fa-solid fa-grip-lines-vertical"></i></div>
+      </div>
+
+      <div class="panel-body audio-body">
+        <!-- Lofi Music Player controls -->
+        <div class="lofi-player-box">
+          <span class="sub-panel-title"><i class="fa-solid fa-music"></i> Lofi Station</span>
+          <div class="lofi-controls-row">
+            <button id="btn-lofi-play" class="btn-audio-round" aria-label="Putar Musik Lofi"><i class="fa-solid fa-play"></i></button>
+            <div class="lofi-track-details">
+              <span class="track-title-ticker" id="lofi-track-name">Chill Lofi Beats Loop</span>
+              <span class="track-channel">Royalty Free Station</span>
+            </div>
+            <div class="lofi-volume-wrapper">
+              <label for="slider-lofi-volume" class="sr-only">Volume Musik Lofi</label>
+              <input type="range" id="slider-lofi-volume" min="0" max="1" step="0.05" value="0.5" class="slider-ambient">
+            </div>
+          </div>
+        </div>
+
+        <!-- Ambient Sound Mixer sliders -->
+        <div class="ambient-mixer-box">
+          <span class="sub-panel-title"><i class="fa-solid fa-cloud-sun-rain"></i> Nature Ambient Mixer</span>
+          
+          <div class="mixer-sliders-list">
+            <!-- 1. RAIN SLIDER -->
+            <div class="slider-row">
+              <span class="slider-label" id="lbl-rain-vol"><i class="fa-solid fa-cloud-showers-heavy"></i> Cozy Rain</span>
+              <div class="slider-input-wrapper">
+                <input type="range" id="slider-rain-volume" min="0" max="1" step="0.05" value="0" class="slider-ambient">
+              </div>
+            </div>
+            
+            <!-- 2. FIREPLACE SLIDER -->
+            <div class="slider-row">
+              <span class="slider-label" id="lbl-fire-vol"><i class="fa-solid fa-fire-burner"></i> Fireplace</span>
+              <div class="slider-input-wrapper">
+                <input type="range" id="slider-fire-volume" min="0" max="1" step="0.05" value="0" class="slider-ambient">
+              </div>
+            </div>
+
+            <!-- 3. NIGHT WIND SLIDER -->
+            <div class="slider-row">
+              <span class="slider-label" id="lbl-wind-vol"><i class="fa-solid fa-wind"></i> Night Wind</span>
+              <div class="slider-input-wrapper">
+                <input type="range" id="slider-wind-volume" min="0" max="1" step="0.05" value="0" class="slider-ambient">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SETTINGS PANEL (Draggable - Themes & Hatchery Peliharaan) -->
+    <section class="floating-panel draggable-panel" id="panel-settings" style="bottom: 80px; right: 80px; width: 380px;">
+      <div class="panel-header">
+        <div class="panel-dots">
+          <span class="dot-btn red"></span>
+          <span class="dot-btn yellow"></span>
+          <span class="dot-btn green"></span>
+        </div>
+        <span class="panel-title-text"><i class="fa-solid fa-sliders"></i> DESK SETTINGS</span>
+        <div class="drag-handle-bar"><i class="fa-solid fa-grip-lines-vertical"></i></div>
+      </div>
+
+      <div class="panel-body settings-body">
+        <!-- Hatchery: Pet Selector option -->
+        <div class="settings-group">
+          <span class="sub-panel-title"><i class="fa-solid fa-egg"></i> Hatchery (Pilih Peliharaan)</span>
+          <div class="hatchery-grid">
+            
+            <button class="pet-hatch-btn active" data-pet="bunny" aria-label="Pilih Kelinci Piksel">
+              <span class="hatch-icon">🐰</span>
+              <span class="hatch-label">Bunny</span>
+            </button>
+            
+            <button class="pet-hatch-btn" data-pet="dino" aria-label="Pilih Dinosaurus Piksel">
+              <span class="hatch-icon">🦖</span>
+              <span class="hatch-label">Dino</span>
+            </button>
+
+            <button class="pet-hatch-btn" data-pet="cat" aria-label="Pilih Kucing Piksel">
+              <span class="hatch-icon">🐱</span>
+              <span class="hatch-label">Cat</span>
+            </button>
+            
+          </div>
+        </div>
+
+        <!-- Custom Themes Switcher -->
+        <div class="settings-group">
+          <span class="sub-panel-title"><i class="fa-solid fa-palette"></i> Pilih Tema Meja</span>
+          <div class="theme-buttons-row">
+            
+            <button class="theme-btn active" data-theme="theme-lofi" style="background: linear-gradient(135deg, #100f24, #2a2550);" title="Tema Lofi Cozy"></button>
+            <button class="theme-btn" data-theme="theme-pink" style="background: linear-gradient(135deg, #ffc2d1, #ffe5ec);" title="Tema Y2K Pink"></button>
+            <button class="theme-btn" data-theme="theme-cyber" style="background: linear-gradient(135deg, #0d0e15, #00f2fe);" title="Tema Cyberpunk Acid"></button>
+            <button class="theme-btn" data-theme="theme-matcha" style="background: linear-gradient(135deg, #b8e0c5, #e8f5e9);" title="Tema Forest Matcha"></button>
+            
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. NOTEPAD CANVAS LAYER (Place to add and interact with Sticky notes) -->
+    <div class="sticky-notes-canvas-layer" id="sticky-notes-layer">
+      <!-- Sticky notes spawned dynamically are added here -->
+    </div>
+
+  </main>
+
+  <!-- Sidebar Overlay Widgets: Add Notes Floating Button & GitHub deployer -->
+  <div class="dock-actions-bar">
+    <button id="btn-add-note" class="dock-icon-btn btn-add-note" title="Tambah Catatan Tempel Neon">
+      <i class="fa-solid fa-plus"></i> <span class="dock-label">Add Note</span>
+    </button>
+    <button id="btn-deploy-workspace" class="dock-icon-btn btn-deploy-git" title="Terbitkan ke GitHub Pages">
+      <i class="fa-brands fa-github"></i> <span class="dock-label">Deploy</span>
+    </button>
+  </div>
+
+  <!-- Audio stream files loaded programmatically via synthesizer -->
+  <audio id="audio-lofi-beats" loop playsinline src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" style="display:none;"></audio>
+  
+  <!-- Diagnostic script initializer -->
+  <script src="app.js?v=1.0.2"></script>
+</body>
+</html>

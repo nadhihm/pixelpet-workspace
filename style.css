@@ -1,0 +1,1298 @@
+/* ==========================================================================
+   PIXELPET WORKSPACE - CORE DESIGN SYSTEM & STYLESHEET
+   Cozy study desk ambient, glassmorphism panels, and Y2K aesthetic themes
+   ========================================================================== */
+
+/* --- Custom Variables & Themes Engine --- */
+
+/* Theme 1: Cozy Lofi Room (Default Purple-Violet Night vibe) */
+.theme-lofi {
+  --bg-color-1: #070712;
+  --bg-color-2: #0e0d22;
+  --panel-bg-rgb: 19, 19, 44;
+  --panel-border: rgba(255, 255, 255, 0.08);
+  --primary: #00f2fe;
+  --primary-rgb: 0, 242, 254;
+  --secondary: #ec008c;
+  --accent: #e0bbf6;
+  --text-main: #f5f5f7;
+  --text-muted: #8e8eaf;
+  --lamp-color: rgba(236, 0, 140, 0.35);
+  --grid-color: rgba(0, 242, 254, 0.02);
+}
+
+/* Theme 2: Y2K Bubblegum Pink (Cute Pastel Rose vibe) */
+.theme-pink {
+  --bg-color-1: #ffe5ec;
+  --bg-color-2: #ffc2d1;
+  --panel-bg-rgb: 255, 255, 255;
+  --panel-border: rgba(251, 111, 146, 0.2);
+  --primary: #fb6f92;
+  --primary-rgb: 251, 111, 146;
+  --secondary: #ff8dab;
+  --accent: #ffe5ec;
+  --text-main: #5d4047;
+  --text-muted: #9c7b84;
+  --lamp-color: rgba(251, 111, 146, 0.25);
+  --grid-color: rgba(251, 111, 146, 0.05);
+}
+
+/* Theme 3: Cyberpunk Acid (High Energy Neon-Cyan vibe) */
+.theme-cyber {
+  --bg-color-1: #05060b;
+  --bg-color-2: #0b0c13;
+  --panel-bg-rgb: 13, 15, 26;
+  --panel-border: rgba(0, 255, 135, 0.15);
+  --primary: #00ff87;
+  --primary-rgb: 0, 255, 135;
+  --secondary: #ff007f;
+  --accent: #00f2fe;
+  --text-main: #f5f5f9;
+  --text-muted: #7e8b9b;
+  --lamp-color: rgba(0, 255, 135, 0.2);
+  --grid-color: rgba(0, 255, 135, 0.04);
+}
+
+/* Theme 4: Forest Matcha (Calming organic green vibe) */
+.theme-matcha {
+  --bg-color-1: #e8f5e9;
+  --bg-color-2: #c8e6c9;
+  --panel-bg-rgb: 245, 245, 240;
+  --panel-border: rgba(46, 125, 50, 0.15);
+  --primary: #2e7d32;
+  --primary-rgb: 46, 125, 50;
+  --secondary: #66bb6a;
+  --accent: #f1f8e9;
+  --text-main: #2b3a2d;
+  --text-muted: #6e7d70;
+  --lamp-color: rgba(46, 125, 50, 0.15);
+  --grid-color: rgba(46, 125, 50, 0.03);
+}
+
+/* --- Global Resets & Typography --- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+}
+
+body {
+  font-family: 'Space Grotesk', sans-serif;
+  background: linear-gradient(135deg, var(--bg-color-1) 0%, var(--bg-color-2) 100%);
+  color: var(--text-main);
+  min-height: 100vh;
+  overflow: hidden;
+  position: relative;
+  transition: background var(--transition-slow), color var(--transition-normal);
+}
+
+:root {
+  --font-display: 'Outfit', sans-serif;
+  --font-pixel: 'Press Start 2P', monospace;
+  --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+/* --- Warm Ambient Glowing Lights --- */
+.desk-light-glow {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-image: radial-gradient(rgba(255,255,255,0.01) 1px, transparent 0);
+  background-size: 24px 24px;
+  z-index: -2;
+  pointer-events: none;
+}
+
+/* Simulated bedroom desk lamp glowing source */
+.lamp-glow-source {
+  position: fixed;
+  top: -150px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 70vw;
+  height: 70vw;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--lamp-color) 0%, rgba(0,0,0,0) 70%);
+  z-index: -3;
+  pointer-events: none;
+  filter: blur(80px);
+  transition: background var(--transition-slow);
+}
+
+/* Jendela Kamar Rainy Overlay effect */
+.window-rain-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -5;
+  pointer-events: none;
+  background-color: transparent;
+  transition: opacity var(--transition-slow);
+  opacity: 0;
+}
+
+.window-rain-overlay.active {
+  opacity: 0.55;
+}
+
+.rain-drops-container {
+  width: 100%;
+  height: 100%;
+  background-image: var(--grid-color);
+}
+
+/* --- Floating Draggable Glass Panels --- */
+.floating-panel {
+  position: absolute;
+  min-width: 320px;
+  background: rgba(var(--panel-bg-rgb), 0.4);
+  backdrop-filter: blur(25px) saturate(120%);
+  border: 1px solid var(--panel-border);
+  border-radius: 20px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4), 
+              0 0 25px rgba(var(--primary-rgb), 0.05);
+  overflow: hidden;
+  z-index: 10;
+  transition: box-shadow var(--transition-fast), border var(--transition-normal);
+}
+
+.floating-panel:hover {
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45), 
+              0 0 35px rgba(var(--primary-rgb), 0.1);
+}
+
+.floating-panel.dragging {
+  cursor: grabbing;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5), 
+              0 0 50px rgba(var(--primary-rgb), 0.25);
+  border-color: var(--primary);
+  z-index: 1000 !important; /* Bring to top while dragging */
+}
+
+/* Panel Title bar with retro dots */
+.panel-header {
+  height: 44px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--panel-border);
+  background: rgba(0, 0, 0, 0.15);
+  position: relative;
+  cursor: grab;
+}
+
+.panel-dots {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.dot-btn {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  opacity: 0.6;
+}
+
+.dot-btn.red { background-color: #ff5f56; }
+.dot-btn.yellow { background-color: #ffbd2e; }
+.dot-btn.green { background-color: #27c93f; }
+
+.panel-title-text {
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.drag-handle-bar {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  opacity: 0.3;
+  margin-left: 10px;
+}
+
+.panel-body {
+  padding: 24px;
+}
+
+.sub-panel-title {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-main);
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+/* --- App Main Header bar --- */
+.workspace-header {
+  height: 70px;
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--panel-border);
+  background: rgba(var(--panel-bg-rgb), 0.2);
+  backdrop-filter: blur(10px);
+  z-index: 100;
+}
+
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.5rem;
+}
+
+.logo-icon i {
+  color: var(--primary);
+  filter: drop-shadow(0 0 5px rgba(var(--primary-rgb), 0.5));
+}
+
+.logo-text {
+  letter-spacing: -0.5px;
+}
+
+.logo-text .highlight {
+  color: var(--primary);
+}
+
+/* Carrot Wallet Poin system */
+.carrot-wallet {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 159, 28, 0.08);
+  border: 1px solid rgba(255, 159, 28, 0.2);
+  padding: 8px 18px;
+  border-radius: 20px;
+  box-shadow: 0 4px 15px rgba(255, 159, 28, 0.1);
+  transition: all var(--transition-fast);
+}
+
+.carrot-wallet:hover {
+  transform: scale(1.05);
+  background: rgba(255, 159, 28, 0.12);
+  box-shadow: 0 4px 20px rgba(255, 159, 28, 0.2);
+}
+
+.wallet-carrot-icon {
+  font-size: 1.2rem;
+  color: #ff9f1c;
+  filter: drop-shadow(0 0 4px rgba(255, 159, 28, 0.5));
+  animation: carrotShake 3s infinite alternate ease-in-out;
+}
+
+@keyframes carrotShake {
+  0% { transform: rotate(0deg); }
+  90% { transform: rotate(0deg); }
+  95% { transform: rotate(15deg) scale(1.1); }
+  100% { transform: rotate(-15deg) scale(1.1); }
+}
+
+#carrot-coin-count {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: #ff9f1c;
+}
+
+.header-status-area {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.version-tag {
+  font-size: 0.7rem;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--panel-border);
+  padding: 4px 10px;
+  border-radius: 20px;
+  color: var(--text-muted);
+}
+
+/* Strict Mode indicator top header badge */
+.strict-indicator {
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 700;
+  background: rgba(255, 8, 68, 0.08);
+  border: 1px solid rgba(255, 8, 68, 0.2);
+  color: #ff4d6d;
+  padding: 5px 12px;
+  border-radius: 20px;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 0 10px rgba(255, 8, 68, 0.1);
+  animation: pulseGlowStrict 1.5s infinite alternate ease-in-out;
+}
+
+.strict-indicator.hidden {
+  display: none;
+}
+
+@keyframes pulseGlowStrict {
+  0% { opacity: 0.8; box-shadow: 0 0 5px rgba(255, 8, 68, 0.1); }
+  100% { opacity: 1; box-shadow: 0 0 15px rgba(255, 8, 68, 0.3); }
+}
+
+/* --- 1. POMODORO WIDGET --- */
+.timer-body {
+  width: 320px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.timer-mode-buttons {
+  display: flex;
+  width: 100%;
+  gap: 6px;
+  margin-bottom: 24px;
+}
+
+.mode-select-btn {
+  flex: 1;
+  padding: 8px 4px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--panel-border);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.mode-select-btn:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-main);
+}
+
+.mode-select-btn.active {
+  background: rgba(var(--primary-rgb), 0.08);
+  border-color: var(--primary);
+  color: var(--primary);
+  box-shadow: 0 0 10px rgba(var(--primary-rgb), 0.1);
+}
+
+/* Circular Progress Clock style */
+.clock-face-container {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.progress-ring {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: rotate(-90deg);
+}
+
+.progress-ring-circle {
+  transition: stroke-dashoffset 0.3s linear;
+}
+
+/* Flip number design */
+.digital-flip-clock {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+}
+
+.clock-num {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 3.2rem;
+  letter-spacing: -1px;
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--panel-border);
+  padding: 4px 16px;
+  border-radius: 12px;
+  box-shadow: inset 0 0 15px rgba(0,0,0,0.6);
+  color: var(--text-main);
+}
+
+.clock-colon {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 2.5rem;
+  color: var(--primary);
+  margin: 0 6px;
+  animation: blinkColon 1s infinite steps(2);
+}
+
+@keyframes blinkColon {
+  0% { opacity: 0.2; }
+  100% { opacity: 1; }
+}
+
+/* Timer Control Action Buttons */
+.timer-actions {
+  display: flex;
+  width: 100%;
+  gap: 12px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--panel-border);
+  padding-bottom: 20px;
+}
+
+.btn-timer-primary {
+  flex: 2;
+  background: linear-gradient(135deg, var(--primary) 0%, #0099ff 100%);
+  color: #030308;
+  font-weight: 800;
+  padding: 12px 20px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  box-shadow: 0 4px 15px rgba(var(--primary-rgb), 0.4);
+}
+
+.btn-timer-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(var(--primary-rgb), 0.5);
+}
+
+.btn-timer-secondary {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--panel-border);
+  color: var(--text-main);
+  font-weight: 600;
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+}
+
+.btn-timer-secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-1px);
+}
+
+/* Strict Mode switch layout */
+.strict-toggle-box {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(0,0,0,0.1);
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.02);
+}
+
+.strict-label-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: left;
+}
+
+.strict-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.strict-title i {
+  color: #ff9f1c;
+}
+
+.strict-desc {
+  font-size: 0.62rem;
+  color: var(--text-muted);
+  max-width: 180px;
+  line-height: 1.3;
+}
+
+/* IOS Switch slider toggle */
+.switch-toggle {
+  position: relative;
+  display: inline-block;
+  width: 44px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.switch-toggle input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.switch-slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(255,255,255,0.08);
+  transition: .3s;
+  border-radius: 24px;
+  border: 1px solid var(--panel-border);
+}
+
+.switch-slider:before {
+  position: absolute;
+  content: "";
+  height: 16px;
+  width: 16px;
+  left: 3px;
+  bottom: 3px;
+  background-color: var(--text-muted);
+  transition: .3s;
+  border-radius: 50%;
+}
+
+.switch-toggle input:checked + .switch-slider {
+  background-color: rgba(0, 255, 135, 0.15);
+  border-color: rgba(0, 255, 135, 0.4);
+}
+
+.switch-toggle input:checked + .switch-slider:before {
+  transform: translateX(20px);
+  background-color: #00ff87;
+  box-shadow: 0 0 8px rgba(0, 255, 135, 0.5);
+}
+
+/* --- 2. Interactive Pixel Pet companion --- */
+.pet-body {
+  width: 320px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* The Animated Screen Arena */
+.pet-viewport {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background-color: #0f101a;
+  border-radius: 16px;
+  border: 2px solid var(--panel-border);
+  box-shadow: inset 0 0 25px rgba(0,0,0,0.9);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+/* Talking bubble */
+.pet-bubble-text {
+  position: absolute;
+  top: 15px;
+  background: #ffffff;
+  color: #121214;
+  font-family: var(--font-pixel);
+  font-size: 0.52rem;
+  padding: 6px 12px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  z-index: 10;
+  max-width: 180px;
+  line-height: 1.4;
+  border: 2px solid #000;
+}
+
+.pet-bubble-text::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 6px 6px 0;
+  border-style: solid;
+  border-color: #ffffff transparent;
+  display: block;
+  width: 0;
+}
+
+.pet-bubble-text.hidden {
+  display: none;
+}
+
+/* Dynamic SVG Pet drawing container */
+.pet-svg-graphic {
+  width: 90px;
+  height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+  transition: transform var(--transition-fast);
+}
+
+/* CSS keyframe animations for the pixel pets! */
+.pet-svg-graphic svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Idle breathing hops */
+.pet-idle {
+  animation: petBreath 1.6s infinite ease-in-out;
+}
+
+@keyframes petBreath {
+  0% { transform: translateY(0) scaleY(1); }
+  50% { transform: translateY(-4px) scaleY(0.96); }
+  100% { transform: translateY(0) scaleY(1); }
+}
+
+/* Eating animation */
+.pet-eating {
+  animation: petChomp 0.4s infinite alternate linear;
+}
+
+@keyframes petChomp {
+  0% { transform: scaleX(1.05) scaleY(0.95) rotate(-3deg); }
+  100% { transform: scaleX(0.95) scaleY(1.05) rotate(3deg); }
+}
+
+/* Sleeping animation */
+.pet-sleeping {
+  animation: petSleep 3s infinite ease-in-out;
+  opacity: 0.85;
+}
+
+@keyframes petSleep {
+  0% { transform: scaleY(0.92) rotate(1deg); filter: brightness(0.6); }
+  50% { transform: scaleY(0.96) rotate(-1deg); filter: brightness(0.7); }
+  100% { transform: scaleY(0.92) rotate(1deg); filter: brightness(0.6); }
+}
+
+/* Crying animation */
+.pet-crying {
+  animation: petCryingShake 0.15s infinite alternate linear;
+}
+
+@keyframes petCryingShake {
+  0% { transform: translate(-3px, 1px) rotate(-4deg); }
+  100% { transform: translate(3px, -1px) rotate(4deg); }
+}
+
+/* Status Bar Indicators */
+.pet-status-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--panel-border);
+  padding-bottom: 20px;
+}
+
+.status-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.status-label {
+  width: 80px;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.status-label i {
+  width: 12px;
+}
+
+.status-bar-outer {
+  flex: 1;
+  height: 8px;
+  background-color: rgba(255,255,255,0.03);
+  border: 1px solid var(--panel-border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.status-bar-inner {
+  height: 100%;
+  border-radius: 10px;
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 0 8px currentColor;
+}
+
+.bar-hunger { background-color: #ff9f1c; color: rgba(255, 159, 28, 0.4); }
+.bar-love { background-color: #ff4d6d; color: rgba(255, 77, 109, 0.4); }
+.bar-energy { background-color: #00ff87; color: rgba(0, 255, 135, 0.4); }
+
+.status-val-num {
+  font-family: var(--font-pixel);
+  font-size: 0.52rem;
+  width: 32px;
+  text-align: right;
+  opacity: 0.75;
+}
+
+/* Interaction Controls Grid */
+.pet-actions-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.btn-pet-action {
+  padding: 10px 4px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--panel-border);
+  color: var(--text-main);
+  cursor: pointer;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-pet-action i {
+  font-size: 1rem;
+  color: var(--primary);
+  transition: transform var(--transition-fast);
+}
+
+.btn-pet-action:hover {
+  background: rgba(255,255,255,0.08);
+  border-color: var(--primary);
+}
+
+.btn-pet-action:hover i {
+  transform: translateY(-2px);
+}
+
+.btn-pet-action:active {
+  transform: translateY(1px);
+}
+
+/* --- 3. AMBIENT AUDIO MIXER WIDGET --- */
+.audio-body {
+  width: 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Lofi Player Panel */
+.lofi-player-box {
+  background: rgba(0,0,0,0.15);
+  border: 1px solid rgba(255,255,255,0.02);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.lofi-controls-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn-audio-round {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #030308;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  box-shadow: 0 4px 10px rgba(var(--primary-rgb), 0.3);
+}
+
+.btn-audio-round:hover {
+  transform: scale(1.08);
+  box-shadow: 0 4px 15px rgba(var(--primary-rgb), 0.5);
+}
+
+.lofi-track-details {
+  flex: 1;
+  text-align: left;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.track-title-ticker {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-main);
+  white-space: nowrap;
+}
+
+.track-channel {
+  font-size: 0.62rem;
+  color: var(--text-muted);
+}
+
+.lofi-volume-wrapper {
+  width: 60px;
+  display: flex;
+  align-items: center;
+}
+
+/* Sliders Style */
+.slider-ambient {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255,255,255,0.08);
+  outline: none;
+}
+
+.slider-ambient::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--primary);
+  cursor: pointer;
+  box-shadow: 0 0 5px var(--primary);
+  transition: transform var(--transition-fast);
+}
+
+.slider-ambient::-webkit-slider-thumb:hover {
+  transform: scale(1.25);
+}
+
+/* Ambient Natural sound mixer container */
+.ambient-mixer-box {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mixer-sliders-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.slider-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.slider-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-align: left;
+}
+
+.slider-label i {
+  color: var(--primary);
+  width: 14px;
+}
+
+.slider-input-wrapper {
+  display: flex;
+  align-items: center;
+}
+
+/* --- 4. DESK SETTINGS PANEL --- */
+.settings-body {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.settings-group {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Hatchery Hatch Button Grid */
+.hatchery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.pet-hatch-btn {
+  padding: 12px 4px;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid var(--panel-border);
+  border-radius: 12px;
+  color: var(--text-muted);
+  font-weight: 700;
+  cursor: pointer;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  transition: all var(--transition-fast);
+}
+
+.hatch-icon {
+  font-size: 1.6rem;
+  transition: transform var(--transition-fast);
+}
+
+.hatch-label {
+  font-size: 0.7rem;
+}
+
+.pet-hatch-btn:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255,255,255,0.15);
+}
+
+.pet-hatch-btn:hover .hatch-icon {
+  transform: scale(1.15) rotate(5deg);
+}
+
+.pet-hatch-btn.active {
+  background: rgba(var(--primary-rgb), 0.08);
+  border-color: var(--primary);
+  color: var(--primary);
+  box-shadow: 0 0 12px rgba(var(--primary-rgb), 0.1);
+}
+
+.pet-hatch-btn.active .hatch-icon {
+  transform: scale(1.15);
+  filter: drop-shadow(0 0 6px rgba(var(--primary-rgb), 0.4));
+}
+
+/* Theme circles grid */
+.theme-buttons-row {
+  display: flex;
+  gap: 12px;
+  padding: 4px 0;
+}
+
+.theme-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  position: relative;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  transition: all var(--transition-fast);
+}
+
+.theme-btn:hover {
+  transform: scale(1.15);
+}
+
+.theme-btn.active {
+  border-color: var(--primary);
+  transform: scale(1.15);
+  box-shadow: 0 0 10px var(--primary);
+}
+
+.theme-btn.active::after {
+  content: '\f00c';
+  font-family: 'Font Awesome 6 Free';
+  font-weight: 900;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #fff;
+  font-size: 0.65rem;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.6);
+}
+
+/* --- 5. NOTEPAD CANVAS LAYER & NEON STICKY NOTES --- */
+.sticky-notes-canvas-layer {
+  position: absolute;
+  top: 70px; /* Bounded below app header */
+  left: 0;
+  width: 100%;
+  height: calc(100% - 70px);
+  pointer-events: none; /* Let clicks pass through to empty space except on children (notes) */
+  z-index: 5;
+}
+
+/* Dynamic neon sticky note */
+.neon-sticky-note {
+  position: absolute;
+  width: 220px;
+  height: 200px;
+  background: rgba(var(--panel-bg-rgb), 0.7);
+  backdrop-filter: blur(15px);
+  border: 1px solid var(--panel-border);
+  border-radius: 14px;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+  pointer-events: auto; /* Active pointer events for user text editing and dragging */
+  transition: box-shadow var(--transition-fast), transform var(--transition-fast);
+}
+
+/* Draggable header for the sticky note */
+.note-drag-header {
+  height: 20px;
+  cursor: grab;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  font-family: var(--font-display);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+}
+
+.note-btn-delete {
+  color: var(--text-muted);
+  font-size: 0.65rem;
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+.note-btn-delete:hover {
+  color: #ff4d6d;
+}
+
+.note-textarea {
+  flex: 1;
+  background: none;
+  border: none;
+  resize: none;
+  outline: none;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  color: var(--text-main);
+  line-height: 1.4;
+  scrollbar-width: none;
+}
+
+.note-textarea::-webkit-scrollbar {
+  display: none;
+}
+
+/* Theme color variations for neon sticky notes */
+.neon-sticky-note.neon-pink {
+  border-color: #ff4d6d;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35), 0 0 15px rgba(255, 77, 109, 0.18);
+}
+.neon-sticky-note.neon-pink .note-drag-header { color: #ff4d6d; }
+
+.neon-sticky-note.neon-blue {
+  border-color: #00f2fe;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35), 0 0 15px rgba(0, 242, 254, 0.18);
+}
+.neon-sticky-note.neon-blue .note-drag-header { color: #00f2fe; }
+
+.neon-sticky-note.neon-yellow {
+  border-color: #ff9f1c;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35), 0 0 15px rgba(255, 159, 28, 0.18);
+}
+.neon-sticky-note.neon-yellow .note-drag-header { color: #ff9f1c; }
+
+.neon-sticky-note.dragging {
+  cursor: grabbing;
+  transform: scale(1.02);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.45), 0 0 25px rgba(var(--primary-rgb), 0.35);
+  z-index: 1000 !important;
+}
+
+/* --- SIDEBAR ACTIONS FLOATING BAR (Dock Controls) --- */
+.dock-actions-bar {
+  position: fixed;
+  left: 25px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  z-index: 950;
+}
+
+.dock-icon-btn {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: rgba(var(--panel-bg-rgb), 0.5);
+  backdrop-filter: blur(15px);
+  border: 1px solid var(--panel-border);
+  color: var(--text-main);
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+  position: relative;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.dock-icon-btn:hover {
+  transform: scale(1.1) translateX(5px);
+  border-color: var(--primary);
+  color: var(--primary);
+  box-shadow: 0 6px 20px rgba(var(--primary-rgb), 0.25);
+}
+
+/* Dock text label */
+.dock-label {
+  position: absolute;
+  left: 65px;
+  background: rgba(var(--panel-bg-rgb), 0.85);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--panel-border);
+  color: var(--text-main);
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 8px;
+  white-space: nowrap;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-10px);
+  transition: all var(--transition-fast);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.dock-icon-btn:hover .dock-label {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.btn-add-note {
+  border-color: var(--panel-border);
+}
+
+.btn-deploy-git {
+  border-color: var(--panel-border);
+}
+
+/* --- ANIMATED PIXEL PARTICLE STYLES (zZZ, Air Tears, Hearts) --- */
+.pet-particle-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 12;
+}
+
+/* Floating sleeping ZZZs */
+.particle-zzz {
+  position: absolute;
+  font-family: var(--font-pixel);
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: var(--accent);
+  opacity: 0;
+  animation: zzzFloatUp 3s infinite linear;
+}
+
+@keyframes zzzFloatUp {
+  0% { transform: translate(55px, 90px) scale(0.6); opacity: 0; }
+  20% { opacity: 0.8; }
+  80% { opacity: 0.8; }
+  100% { transform: translate(75px, 30px) scale(1.2); opacity: 0; }
+}
+
+/* Crying Teardrop particles */
+.particle-teardrop {
+  position: absolute;
+  width: 6px;
+  height: 10px;
+  background-color: #3b82f6;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  animation: teardropFall 0.8s infinite linear;
+  opacity: 0.95;
+  box-shadow: 0 0 4px rgba(59, 130, 246, 0.5);
+}
+
+.teardrop-left {
+  left: 110px;
+  top: 85px;
+  animation-delay: 0s;
+}
+
+.teardrop-right {
+  left: 145px;
+  top: 85px;
+  animation-delay: 0.4s;
+}
+
+@keyframes teardropFall {
+  0% { transform: translateY(0) scale(1); opacity: 0.9; }
+  70% { opacity: 0.9; }
+  100% { transform: translateY(40px) scale(0.3); opacity: 0; }
+}
+
+/* Floating Loving Hearts */
+.particle-heart {
+  position: absolute;
+  font-size: 1rem;
+  color: #ff4d6d;
+  animation: heartFloat 1s forwards ease-out;
+  text-shadow: 0 0 5px rgba(255, 77, 109, 0.5);
+}
+
+@keyframes heartFloat {
+  0% { transform: translate(0, 0) scale(0.5); opacity: 1; }
+  100% { transform: translate(var(--dx), var(--dy)) scale(1.3); opacity: 0; }
+}
